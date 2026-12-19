@@ -1,0 +1,634 @@
+{
+  "project": "live-arxiv-recommender",
+  "data_source": {
+    "source": "arXiv API (export.arxiv.org)",
+    "source_url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+OR+cat%3Acs.AI+OR+cat%3Acs.CL&start=0&max_results=200&sortBy=submittedDate&sortOrder=descending",
+    "retrieved_at_utc": "2026-12-19T23:35:29.310834+00:00",
+    "categories_queried": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "max_results_requested": 200,
+    "raw_entries_returned": 200,
+    "duplicates_removed": 0,
+    "papers_in_catalogue": 200
+  },
+  "catalogue": {
+    "papers": 200,
+    "primary_category_counts": {
+      "cond-mat.mtrl-sci": 1,
+      "cs.AI": 54,
+      "cs.CE": 1,
+      "cs.CL": 27,
+      "cs.CR": 4,
+      "cs.CV": 21,
+      "cs.CY": 3,
+      "cs.DC": 4,
+      "cs.IR": 3,
+      "cs.LG": 51,
+      "cs.MA": 2,
+      "cs.RO": 15,
+      "cs.SD": 1,
+      "cs.SE": 3,
+      "cs.SI": 1,
+      "econ.GN": 1,
+      "math.OC": 1,
+      "q-bio.QM": 2,
+      "q-fin.CP": 1,
+      "stat.ME": 1,
+      "stat.ML": 3
+    },
+    "published_range_utc": {
+      "earliest": "2026-12-17T13:37:32+00:00",
+      "latest": "2026-12-17T18:59:59+00:00"
+    },
+    "tfidf_vocabulary_size": 6202
+  },
+  "evaluation": {
+    "k": 10,
+    "seeds_evaluated": 200,
+    "relevance_proxy": "No real user click, save, or citation data exists in the arXiv API, so none is invented. Relevance is a category-based proxy from real catalogue metadata: gain 2 when a candidate shares the seed primary category, gain 1 when it shares any other category, gain 0 otherwise. NDCG, recall, and precision therefore measure topical neighbourhood recovery, not reader satisfaction.",
+    "methods": {
+      "content_tfidf": {
+        "ndcg_at_10_mean": 0.550612,
+        "ndcg_at_10_median": 0.564629,
+        "recall_at_10_mean": 0.061474,
+        "precision_at_10_mean": 0.7195
+      },
+      "recency": {
+        "ndcg_at_10_mean": 0.396308,
+        "ndcg_at_10_median": 0.394907,
+        "recall_at_10_mean": 0.058143,
+        "precision_at_10_mean": 0.661
+      },
+      "category_popularity": {
+        "ndcg_at_10_mean": 0.5898,
+        "ndcg_at_10_median": 0.581771,
+        "recall_at_10_mean": 0.08195,
+        "precision_at_10_mean": 0.945
+      }
+    }
+  },
+  "cold_start_slices": {
+    "definitions": {
+      "newest_decile": "10 percent most recently published seed papers",
+      "short_abstract_quartile": "seed abstract token count at or below the first quartile cut of 125 tokens",
+      "rare_primary_category": "seed primary category has at most 5 papers in the catalogue"
+    },
+    "newest_decile": {
+      "seed_count": 20,
+      "content_tfidf": {
+        "ndcg_mean": 0.5263192000925668,
+        "precision_mean": 0.795
+      },
+      "recency": {
+        "ndcg_mean": 0.4140174615740759,
+        "precision_mean": 0.735
+      },
+      "category_popularity": {
+        "ndcg_mean": 0.5577155026666623,
+        "precision_mean": 0.97
+      }
+    },
+    "short_abstract_quartile": {
+      "seed_count": 52,
+      "content_tfidf": {
+        "ndcg_mean": 0.5610702192634445,
+        "precision_mean": 0.7250000000000001
+      },
+      "recency": {
+        "ndcg_mean": 0.37858885352089716,
+        "precision_mean": 0.6423076923076922
+      },
+      "category_popularity": {
+        "ndcg_mean": 0.6010102949751602,
+        "precision_mean": 0.9653846153846154
+      }
+    },
+    "rare_primary_category": {
+      "seed_count": 32,
+      "content_tfidf": {
+        "ndcg_mean": 0.5949281939222711,
+        "precision_mean": 0.690625
+      },
+      "recency": {
+        "ndcg_mean": 0.4257513737447251,
+        "precision_mean": 0.5875
+      },
+      "category_popularity": {
+        "ndcg_mean": 0.7643197275928498,
+        "precision_mean": 0.9625
+      }
+    },
+    "all_seeds": {
+      "seed_count": 200,
+      "content_tfidf": {
+        "ndcg_mean": 0.5506124645327448,
+        "precision_mean": 0.7195
+      },
+      "recency": {
+        "ndcg_mean": 0.3963079262198872,
+        "precision_mean": 0.6609999999999999
+      },
+      "category_popularity": {
+        "ndcg_mean": 0.5898000837735168,
+        "precision_mean": 0.945
+      }
+    }
+  },
+  "error_analysis": {
+    "k": 10,
+    "worst_seeds": [
+      {
+        "arxiv_id": "2612.29450",
+        "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+        "primary_category": "cs.CL",
+        "categories": [
+          "cs.CL",
+          "cs.IR"
+        ],
+        "abstract_tokens": 119,
+        "content_ndcg": 0.0,
+        "content_precision": 0.0,
+        "recency_ndcg": 0.1926747370469777,
+        "top_recommendation_categories": [
+          "cs.CV",
+          "cs.CV",
+          "cs.CV",
+          "cs.LG",
+          "cs.AI",
+          "cs.AI",
+          "cs.LG",
+          "cs.LG",
+          "math.OC",
+          "cs.AI"
+        ]
+      },
+      {
+        "arxiv_id": "2612.29307",
+        "title": "Unveiling Depression on Social Media: Active Learning with Human-in-the-Loop Labeling for Mental Health Data Annotation and Analysis",
+        "primary_category": "cs.CL",
+        "categories": [
+          "cs.CL",
+          "cs.CY"
+        ],
+        "abstract_tokens": 128,
+        "content_ndcg": 0.033127111727194514,
+        "content_precision": 0.1,
+        "recency_ndcg": 0.3989494593773904,
+        "top_recommendation_categories": [
+          "cs.AI",
+          "cs.RO",
+          "cs.AI",
+          "cs.RO",
+          "cs.AI",
+          "cs.RO",
+          "cs.LG",
+          "cs.LG",
+          "cs.CR",
+          "cs.AI"
+        ]
+      },
+      {
+        "arxiv_id": "2612.29132",
+        "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+        "primary_category": "cs.CL",
+        "categories": [
+          "cs.CL"
+        ],
+        "abstract_tokens": 171,
+        "content_ndcg": 0.07139757201806866,
+        "content_precision": 0.2,
+        "recency_ndcg": 0.3989494593773904,
+        "top_recommendation_categories": [
+          "cs.SE",
+          "cs.RO",
+          "cs.CR",
+          "cs.AI",
+          "q-bio.QM",
+          "cs.AI",
+          "cs.LG",
+          "cs.AI",
+          "cs.MA",
+          "cs.IR"
+        ]
+      },
+      {
+        "arxiv_id": "2612.28790",
+        "title": "Prediction of SLA Violation and Resolution Time in ITSM: Multi-Task Learning and Time Binning",
+        "primary_category": "cs.AI",
+        "categories": [
+          "cs.AI"
+        ],
+        "abstract_tokens": 95,
+        "content_ndcg": 0.12603247016333355,
+        "content_precision": 0.3,
+        "recency_ndcg": 0.24362376855423862,
+        "top_recommendation_categories": [
+          "cs.CV",
+          "cs.CL",
+          "cs.LG",
+          "cs.LG",
+          "cs.CL",
+          "cs.RO",
+          "stat.ML",
+          "cs.RO",
+          "cs.RO",
+          "cs.LG"
+        ]
+      },
+      {
+        "arxiv_id": "2612.28930",
+        "title": "Accuracy within a Millisecond: Hybrid Memory-Based and Neural Next-Token Prediction on One CPU Core",
+        "primary_category": "cs.CL",
+        "categories": [
+          "cs.CL"
+        ],
+        "abstract_tokens": 138,
+        "content_ndcg": 0.15626455761077315,
+        "content_precision": 0.3,
+        "recency_ndcg": 0.3989494593773904,
+        "top_recommendation_categories": [
+          "cs.LG",
+          "cs.DC",
+          "cs.DC",
+          "cs.LG",
+          "cs.LG",
+          "cs.LG",
+          "cs.CV",
+          "cs.CL",
+          "cs.AI",
+          "cs.LG"
+        ]
+      }
+    ],
+    "best_seeds": [
+      {
+        "arxiv_id": "2612.29043",
+        "title": "Modelling Templates: an open, object-oriented modelling language for engineers and agents",
+        "primary_category": "cs.CE",
+        "categories": [
+          "cs.CE",
+          "cs.AI",
+          "cs.SE"
+        ],
+        "abstract_tokens": 175,
+        "content_ndcg": 1.0,
+        "content_precision": 1.0,
+        "recency_ndcg": 0.4138836150091172,
+        "top_recommendation_categories": [
+          "cs.IR",
+          "cs.AI",
+          "cs.CV",
+          "cs.AI",
+          "cs.SE",
+          "cs.LG",
+          "cs.SE",
+          "cs.AI",
+          "cs.AI",
+          "cs.AI"
+        ]
+      },
+      {
+        "arxiv_id": "2612.29375",
+        "title": "WAMology: What Matters in World Action Modeling",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "abstract_tokens": 194,
+        "content_ndcg": 0.9350624941733295,
+        "content_precision": 1.0,
+        "recency_ndcg": 0.4291532513402976,
+        "top_recommendation_categories": [
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.CV",
+          "cs.AI"
+        ]
+      },
+      {
+        "arxiv_id": "2612.28879",
+        "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+        "primary_category": "cs.RO",
+        "categories": [
+          "cs.RO",
+          "cs.AI"
+        ],
+        "abstract_tokens": 165,
+        "content_ndcg": 0.9301909272231254,
+        "content_precision": 1.0,
+        "recency_ndcg": 0.28534007648323395,
+        "top_recommendation_categories": [
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.RO",
+          "cs.LG",
+          "cs.RO",
+          "cs.CL",
+          "cs.RO"
+        ]
+      },
+      {
+        "arxiv_id": "2612.28888",
+        "title": "History-Aware and Scope-Constrained Skill Evolution for Coding Agents",
+        "primary_category": "cs.AI",
+        "categories": [
+          "cs.AI",
+          "cs.CL",
+          "cs.SE"
+        ],
+        "abstract_tokens": 185,
+        "content_ndcg": 0.9286024279819313,
+        "content_precision": 1.0,
+        "recency_ndcg": 0.3854800458027546,
+        "top_recommendation_categories": [
+          "cs.AI",
+          "cs.AI",
+          "cs.AI",
+          "cs.AI",
+          "cs.AI",
+          "cs.AI",
+          "cs.LG",
+          "cs.LG",
+          "cs.AI",
+          "cs.AI"
+        ]
+      },
+      {
+        "arxiv_id": "2612.29156",
+        "title": "Gated Delta Hyper-Connections: Separating Residual Mixing from State Retention",
+        "primary_category": "cs.LG",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "abstract_tokens": 177,
+        "content_ndcg": 0.9276737537834677,
+        "content_precision": 1.0,
+        "recency_ndcg": 0.4704754107629298,
+        "top_recommendation_categories": [
+          "cs.LG",
+          "cs.LG",
+          "cs.LG",
+          "cs.LG",
+          "cs.LG",
+          "cs.CV",
+          "cs.LG",
+          "cs.LG",
+          "cs.AI",
+          "cs.LG"
+        ]
+      }
+    ],
+    "zero_hit_seeds": 1,
+    "zero_hit_seed_rate": 0.005,
+    "top_category_confusions": [
+      {
+        "pair": "cs.LG -> cs.AI",
+        "non_relevant_in_top_k": 60
+      },
+      {
+        "pair": "cs.AI -> cs.LG",
+        "non_relevant_in_top_k": 48
+      },
+      {
+        "pair": "cs.CL -> cs.AI",
+        "non_relevant_in_top_k": 45
+      },
+      {
+        "pair": "cs.AI -> cs.CL",
+        "non_relevant_in_top_k": 44
+      },
+      {
+        "pair": "cs.LG -> cs.CL",
+        "non_relevant_in_top_k": 33
+      },
+      {
+        "pair": "cs.CL -> cs.LG",
+        "non_relevant_in_top_k": 24
+      },
+      {
+        "pair": "cs.AI -> cs.CV",
+        "non_relevant_in_top_k": 21
+      },
+      {
+        "pair": "cs.LG -> cs.CV",
+        "non_relevant_in_top_k": 19
+      },
+      {
+        "pair": "cs.CV -> cs.AI",
+        "non_relevant_in_top_k": 17
+      },
+      {
+        "pair": "cs.CV -> cs.CL",
+        "non_relevant_in_top_k": 14
+      }
+    ],
+    "abstract_length_split": {
+      "median_abstract_tokens": 153.5,
+      "at_or_below_median_ndcg_mean": 0.5400258936077247,
+      "above_median_ndcg_mean": 0.561199035457765
+    },
+    "per_primary_category": {
+      "cond-mat.mtrl-sci": {
+        "papers": 1,
+        "content_ndcg_mean": 0.5867945846769145
+      },
+      "cs.AI": {
+        "papers": 54,
+        "content_ndcg_mean": 0.5201637726691465
+      },
+      "cs.CE": {
+        "papers": 1,
+        "content_ndcg_mean": 1.0
+      },
+      "cs.CL": {
+        "papers": 27,
+        "content_ndcg_mean": 0.4122754294340161
+      },
+      "cs.CR": {
+        "papers": 4,
+        "content_ndcg_mean": 0.4247298159169123
+      },
+      "cs.CV": {
+        "papers": 21,
+        "content_ndcg_mean": 0.5239972324649721
+      },
+      "cs.CY": {
+        "papers": 3,
+        "content_ndcg_mean": 0.5354435420290167
+      },
+      "cs.DC": {
+        "papers": 4,
+        "content_ndcg_mean": 0.6521836666115934
+      },
+      "cs.IR": {
+        "papers": 3,
+        "content_ndcg_mean": 0.47902450181294043
+      },
+      "cs.LG": {
+        "papers": 51,
+        "content_ndcg_mean": 0.5749673546631405
+      },
+      "cs.MA": {
+        "papers": 2,
+        "content_ndcg_mean": 0.8885201696948466
+      },
+      "cs.RO": {
+        "papers": 15,
+        "content_ndcg_mean": 0.769148894173291
+      },
+      "cs.SD": {
+        "papers": 1,
+        "content_ndcg_mean": 0.8669479898642709
+      },
+      "cs.SE": {
+        "papers": 3,
+        "content_ndcg_mean": 0.5398233924709054
+      },
+      "cs.SI": {
+        "papers": 1,
+        "content_ndcg_mean": 0.7411902110103872
+      },
+      "econ.GN": {
+        "papers": 1,
+        "content_ndcg_mean": 0.7467045958894681
+      },
+      "math.OC": {
+        "papers": 1,
+        "content_ndcg_mean": 0.8611375561264454
+      },
+      "q-bio.QM": {
+        "papers": 2,
+        "content_ndcg_mean": 0.6405306608920498
+      },
+      "q-fin.CP": {
+        "papers": 1,
+        "content_ndcg_mean": 0.23690530871965634
+      },
+      "stat.ME": {
+        "papers": 1,
+        "content_ndcg_mean": 0.6520881886359191
+      },
+      "stat.ML": {
+        "papers": 3,
+        "content_ndcg_mean": 0.43910129012107063
+      }
+    },
+    "mean_relevant_neighbours": {
+      "all_seeds": 120.64,
+      "rare_primary_category_seeds": 110.59375
+    }
+  },
+  "example": {
+    "seed_arxiv_id": "2612.29450",
+    "seed_title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+    "seed_primary_category": "cs.CL",
+    "seed_url": "https://arxiv.org/abs/2612.29450",
+    "recommendations": [
+      {
+        "rank": 1,
+        "arxiv_id": "2612.28747",
+        "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
+        "primary_category": "cs.CV",
+        "cosine_similarity": 0.145212,
+        "url": "https://arxiv.org/abs/2612.28747"
+      },
+      {
+        "rank": 2,
+        "arxiv_id": "2612.28734",
+        "title": "Street to Earth: Image Geo-localization with Earth Embedding Fields",
+        "primary_category": "cs.CV",
+        "cosine_similarity": 0.118203,
+        "url": "https://arxiv.org/abs/2612.28734"
+      },
+      {
+        "rank": 3,
+        "arxiv_id": "2612.29092",
+        "title": "Mosaic: Improving Out-of-Distribution Detection in Vision Transformers with Patch Representations",
+        "primary_category": "cs.CV",
+        "cosine_similarity": 0.103789,
+        "url": "https://arxiv.org/abs/2612.29092"
+      },
+      {
+        "rank": 4,
+        "arxiv_id": "2612.29133",
+        "title": "Iditarod: What Makes a Good Distributed Trace Representation?",
+        "primary_category": "cs.LG",
+        "cosine_similarity": 0.099813,
+        "url": "https://arxiv.org/abs/2612.29133"
+      },
+      {
+        "rank": 5,
+        "arxiv_id": "2612.29081",
+        "title": "From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents",
+        "primary_category": "cs.AI",
+        "cosine_similarity": 0.07607,
+        "url": "https://arxiv.org/abs/2612.29081"
+      },
+      {
+        "rank": 6,
+        "arxiv_id": "2612.28822",
+        "title": "ARGO: A Regional-Global Joint Method for Region-Flexible Weather Forecasting",
+        "primary_category": "cs.AI",
+        "cosine_similarity": 0.073962,
+        "url": "https://arxiv.org/abs/2612.28822"
+      },
+      {
+        "rank": 7,
+        "arxiv_id": "2612.29026",
+        "title": "What Does Logit Distillation Preserve in Pre-Trained Class-Incremental Learning?",
+        "primary_category": "cs.LG",
+        "cosine_similarity": 0.0722,
+        "url": "https://arxiv.org/abs/2612.29026"
+      },
+      {
+        "rank": 8,
+        "arxiv_id": "2612.28965",
+        "title": "Faster, lighter, better: compressed earth observation foundation models",
+        "primary_category": "cs.LG",
+        "cosine_similarity": 0.071815,
+        "url": "https://arxiv.org/abs/2612.28965"
+      },
+      {
+        "rank": 9,
+        "arxiv_id": "2612.29158",
+        "title": "Curvilinear search via constraint curvature",
+        "primary_category": "math.OC",
+        "cosine_similarity": 0.069657,
+        "url": "https://arxiv.org/abs/2612.29158"
+      },
+      {
+        "rank": 10,
+        "arxiv_id": "2612.29424",
+        "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+        "primary_category": "cs.AI",
+        "cosine_similarity": 0.064961,
+        "url": "https://arxiv.org/abs/2612.29424"
+      }
+    ]
+  },
+  "limitations": [
+    "Relevance is a category-based proxy, not reader behaviour.",
+    "The catalogue is a recent-papers window, so results shift as new papers arrive and old ones leave the window.",
+    "TF-IDF is lexical: synonyms and paraphrases with no shared terms score zero even when topically close.",
+    "Category labels are author-assigned and coarse, so a gain-0 recommendation can still be genuinely useful to a reader.",
+    "Recall@k is bounded by catalogue size: with many relevant papers, even a perfect top-k recovers a small fraction.",
+    "The category-popularity baseline ranks by the same category signal that defines the relevance proxy, so it has a structural advantage in this evaluation. The content method never sees category labels. Treat the baseline score as a proxy-alignment ceiling check, not proof that popularity ranking serves readers better.",
+    "The query matches any listed category, so cross-listed papers appear whose primary category is outside the queried set. That is real catalogue behaviour, kept and reported."
+  ]
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-arxiv-recommender"
+version = "1.0.0"
+description = "Content-based recommender over the live arXiv catalogue with honest offline evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Chrish Pep Felix A" }]
+dependencies = []
+
+[project.scripts]
+live-arxiv-recommender = "live_arxiv_recommender.cli:main"
+
+[tool.setuptools]
+packages = ["live_arxiv_recommender"]
